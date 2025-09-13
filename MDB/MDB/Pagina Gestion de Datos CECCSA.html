@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGCESA - Sistema de Gestión del Centro Escolar San Andrés</title>
+    <style>
+        * {
+             margin:0;
+             padding: 0;
+             box-sizing: border-box;
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+             }
+
+      body {
+             background-color: #f5f5f5;
+      }
+
+      .container {
+                  display: flex;
+                  min-height: 100vh;           
+      }
+
+      .sidebar {
+              width: 230px;
+              background-color: #1a2f6a;
+              color: white;
+              padding: 20px;
+      }
+
+      .sidebar-logo {
+                    width: 100px;
+                    height: 100px;
+                    margin: 20px auto;
+                    display: block;
+      }
+
+      .menu-item{
+                display: flex;
+                align-items: center;
+                padding: 10px 15px;
+                margin: 5px 0;
+                border-radius: 5px;
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+      }
+
+      .menu-item i {
+                   margin-right: 10px;
+      }
+
+      .content { 
+               flex: 1;
+               padding: 20px;
+               background-color: white;
+      }
+
+      .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 15px 20px;
+          background-color: #f9f9f9;
+          border-radius: 5px;
+          margin-bottom: 20px;
+      }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .user-controls {
+        display: flex;
+        align-items: center;
+        margin-right: 15px;
+    }
+
+    .user-controls .user {
+                        display: flex;
+                        align-items: center;
+                        margin-right: 15px;
+    }
+
+    .user-controls .user img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: #1a2f6a;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 5px;
+    }
+
+    .logout-btn {
+        background-color: #ff3b30;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .stats-container {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                    margin-bottom: 30px;
+    }
+
+    .stat-card {
+        flex: 1;
+        min-width: 200px;
+        background-color: white;
+        border-radius: 5px;
+        padding: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card h3 {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    .stat-card .number {
+                font-size: 2rem;
+                font-weight: bold;
+    }
+
+    .number.blue { color: #3478f6;}
+    .number.green {color: #30d158;}
+    .number.yellow { color: #ffcc00;}
+    .number.red {color: #ff3b30;}
+
+    .table-container{
+                 background-color: white;
+                 border-radius: 5px;
+                 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                 margin-bottom: 20px;
+                 overflow: hidden;
+    }
+
+    .table-header {
+              display: flex;
+               justify-content: space-between ;
+               align-items: center;
+               padding: 15px 20px;
+               border-bottom: 1px solid #eee;
+    }
+
+    .table-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background-color: #3478f6;
+        color: white;
+    }
+
+    .btn-secondary {
+        background-color: #f2f2f2;
+        color: white;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #3478f6;
+        color: white;
+        text-align: left;
+        padding: 12px 15px;
+    }
+
+    td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .action-btn {
+        padding: 5px 10px;
+        border-radius: 3px;
+        border: none;
+        cursor: pointer;
+        margin-right: 5px;
+        font-size: 0.8rem;
+    }
+
+    .edit-btn {
+        background-color: #3478f6;
+        color: white;
+    }
+
+    .delete-btn{
+              background-color:#ff3b30;
+              color: white;
+    }
+
+    .green-btn {
+        background-color: #30d158;
+        color: white;
+    }
+
+    .filter-container {
+               display: flex;
+               gap: 10px;
+               margin-bottom: 15px;
+    }
+
+    .filter-container select, .filter-container input {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    /* Login page style */
+    .login-container {
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                 height: 100vh;
+                 background-color: #f5f5f5;
+    }
+
+    .login-form {
+        background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        
+        .login-form img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        
+        .login-form h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .login-btn {
+            background-color: #1a2f6a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .forgot-password {
+            margin-top: 15px;
+            color: #3478f6;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+        
+        /* Form styles */
+        .form-container {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        .form-container h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .form-row {
+            margin-bottom: 15px;
+        }
+        
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .form-note {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .maintenance-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        
+        .maintenance-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        
+        .maintenance-box img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        
+        .maintenance-box h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .maintenance-box p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        /* Icons */
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+        
+        /* Hide pages by default */
+        #login-page, #dashboard-page, #estudiantes-page, #responsables-page, #pagos-page, #add-estudiante-page, #add-responsable-page, #add-pago-page, #maintenance-page {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Maintenance Page -->
+    <div id="maintenance-page" class="maintenance-container">
+        <div class="maintenance-box">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo SGCESA">
+            <h2>Estamos en mantenimiento</h2>
+            <p>La plataforma SGCESA está en mantenimiento. Estaremos de vuelta muy pronto</p>
+            <button class="btn btn-primary" onclick="showLoginPage()">Volver al inicio</button>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="login-form">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo SGCESA">
+            <h2>SGCESA - Acceso Administrativo</h2>
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password">
+            </div>
+            <a href="#" class="forgot-password">Restablecer contraseña</a>
+            <button class="login-btn" onclick="showDashboard()">Iniciar Sesión</button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="dashboard-page" class="container">
+        <div class="sidebar">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+            <a href="#" class="menu-item" onclick="showDashboard()">
+                <i>🏠</i> Inicio
+            </a>
+            <a href="#" class="menu-item" onclick="showEstudiantes()">
+                <i>👨‍🎓</i> Estudiantes
+            </a>
+            <a href="#" class="menu-item" onclick="showResponsables()">
+                <i>👨‍👩‍👧‍👦</i> Responsables
+            </a>
+            <a href="#" class="menu-item" onclick="showPagos()">
+                <i>💰</i> Pagos
+            </a>
+            <a href="#" class="menu-item">
+                <i>📄</i> Facturas
+            </a>
+            <a href="#" class="menu-item">
+                <i>📊</i> Reportes
+            </a>
+        </div>
+        <div class="content">
+            <div class="header">
+                <h1>Bienvenido al Sistema de Gestión del Centro Escolar San Andrés</h1>
+                <div class="user-controls">
+                    <div class="user">
+                        <img src="#" alt="User">
+                        <span></span>
+                    </div>
+                    <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Estudiantes Inscritos</h3>
+                    <div class="number blue">150</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Estudiantes Solventes</h3>
+                    <div class="number green">120</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Responsables Registrados</h3>
+                    <div class="number yellow">140</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pagos Pendientes</h3>
+                    <div class="number red">30</div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Últimos pagos registrados</h2>
+                    <button class="btn btn-secondary">Descargar reporte</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Pago</th>
+                            <th>Estudiante</th>
+                            <th>Monto</th>
+                            <th>Fecha</th>
+                            <th>Concepto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>P001</td>
+                            <td>Jhon Doe</td>
+                            <td>$50.00</td>
+                            <td>01/04/2025</td>
+                            <td>Alimentos</td>
+                        </tr>
+                        <tr>
+                            <td>P002</td>
+                            <td>Alice</td>
+                            <td>$50.00</td>
+                            <td>01/04/2025</td>
+                            <td>Uniforme de física</td>
+                        </tr>
+                        <tr>
+                            <td>P003</td>
+                            <td>Charlie</td>
+                            <td>$50.00</td>
+                            <td>01/04/2025</td>
+                            <td>Paquete escolar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estudiantes Page -->
+    <div id="estudiantes-page" class="container">
+        <div class="sidebar">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+            <a href="#" class="menu-item" onclick="showDashboard()">
+                <i>🏠</i> Inicio
+            </a>
+            <a href="#" class="menu-item active" onclick="showEstudiantes()">
+                <i>👨‍🎓</i> Estudiantes
+            </a>
+            <a href="#" class="menu-item" onclick="showResponsables()">
+                <i>👨‍👩‍👧‍👦</i> Responsables
+            </a>
+            <a href="#" class="menu-item" onclick="showPagos()">
+                <i>💰</i> Pagos
+            </a>
+            <a href="#" class="menu-item">
+                <i>📄</i> Facturas
+            </a>
+            <a href="#" class="menu-item">
+                <i>📊</i> Reportes
+            </a>
+        </div>
+        <div class="content">
+            <div class="header">
+                <h1>Gestión de Estudiantes</h1>
+                <div class="user-controls">
+                    <div class="user">
+                        <img src="#" alt="User">
+                        <span></span>
+                    </div>
+                    <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                </div>
+            </div>
+            
+            <div class="filter-container">
+                <input type="text" placeholder="Filtrar por grado">
+                <select>
+                    <option>Todos los grados</option>
+                    <option>1er Grado</option>
+                                <option>2do Grado</option>
+                                <option>3er Grado</option>
+                                <option>4to Grado</option>
+                                <option>5to Grado</option>
+                                <option>6to Grado</option>
+                                <option>7to Grado</option>
+                                <option>8to Grado</option>
+                                <option>9no Grado</option>
+                </select>
+                <button class="btn btn-primary" onclick="showAddEstudiante()">Agregar Estudiante</button>
+            </div>
+            
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Estudiantes</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Carné</th>
+                            <th>Nombre</th>
+                            <th>Grado</th>
+                            <th>Responsable</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>E001</td>
+                            <td>Juan Pérez</td>
+                            <td>1er Grado</td>
+                            <td>María Pérez</td>
+                            <td>
+                                <button class="action-btn edit-btn">Editar</button>
+                                <button class="action-btn delete-btn">Eliminar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>E002</td>
+                            <td>Ana López</td>
+                            <td>2do Grado</td>
+                            <td>José López</td>
+                            <td>
+                                <button class="action-btn edit-btn">Editar</button>
+                                <button class="action-btn delete-btn">Eliminar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>E003</td>
+                            <td>Carlos Gómez</td>
+                            <td>3er Grado</td>
+                            <td>No asignado</td>
+                            <td>
+                                <button class="action-btn edit-btn">Editar</button>
+                                <button class="action-btn delete-btn">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Estudiante Page -->
+    <div id="add-estudiante-page" class="container">
+        <div class="sidebar">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+            <a href="#" class="menu-item" onclick="showDashboard()">
+                <i>🏠</i> Inicio
+            </a>
+            <a href="#" class="menu-item active" onclick="showEstudiantes()">
+                <i>👨‍🎓</i> Estudiantes
+            </a>
+            <a href="#" class="menu-item" onclick="showResponsables()">
+                <i>👨‍👩‍👧‍👦</i> Responsables
+            </a>
+            <a href="#" class="menu-item" onclick="showPagos()">
+                <i>💰</i> Pagos
+            </a>
+            <a href="#" class="menu-item">
+                <i>📄</i> Facturas
+            </a>
+            <a href="#" class="menu-item">
+                <i>📊</i> Reportes
+            </a>
+        </div>
+        <div class="content">
+            <div class="header">
+                <h1>Agregar Estudiante</h1>
+                <div class="user-controls">
+                    <div class="user">
+                        <img src="#" alt="User">
+                        <span></span>
+                    </div>
+                    <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <h2>Registro de Nuevo Estudiante</h2>
+                <form>
+                    <div class="form-row">
+                        <label for="carnet">Carné de estudiante</label>
+                        <input type="text" id="carnet" name="carnet">
+                    </div>
+                    <div class="form-row">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre">
+                    </div>
+                    <div class="form-row">
+                        <label for="grado">Grado</label>
+                        <select id="grado" name="grado">
+                            <option value="">Seleccione un grado</option>
+                            <option>1er Grado</option>
+                                <option>2do Grado</option>
+                                <option>3er Grado</option>
+                                <option>4to Grado</option>
+                                <option>5to Grado</option>
+                                <option>6to Grado</option>
+                                <option>7to Grado</option>
+                                <option>8to Grado</option>
+                                <option>9no Grado</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="showEstudiantes()">Volver</button>
+                        <button type="button" class="btn btn-primary" onclick="guardarEstudiante()">Guardar Estudiante</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Responsables Page -->
+    <div id="responsables-page" class="container">
+        <div class="sidebar">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+            <a href="#" class="menu-item" onclick="showDashboard()">
+                <i>🏠</i> Inicio
+                <a href="#" class="menu-item" onclick="showEstudiantes()">
+                    <i>👨‍🎓</i> Estudiantes
+                </a>
+                <a href="#" class="menu-item active" onclick="showResponsables()">
+                    <i>👨‍👩‍👧‍👦</i> Responsables
+                </a>
+                <a href="#" class="menu-item" onclick="showPagos()">
+                    <i>💰</i> Pagos
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📄</i> Facturas
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📊</i> Reportes
+                </a>
+            </div>
+            <div class="content">
+                <div class="header">
+                    <h1>Gestión de Responsables</h1>
+                    <div class="user-controls">
+                        <div class="user">
+                            <img src="#" alt="User">
+                            <span></span>
+                        </div>
+                        <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                    </div>
+                </div>
+                
+                <div class="filter-container">
+                    <input type="text" placeholder="Filtrar por grado">
+                    <select>
+                        <option>Todos los grados</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="showAddResponsable()">Agregar Responsable</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Lista de Responsables</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Estudiante(s) a cargo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>R001</td>
+                                <td>María Pérez</td>
+                                <td>555-1234</td>
+                                <td>Juan Pérez (1° G), Rosa Díaz (3° G)</td>
+                                <td>
+                                    <button class="action-btn edit-btn">Editar</button>
+                                    <button class="action-btn delete-btn">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>R002</td>
+                                <td>José López</td>
+                                <td>555-5678</td>
+                                <td>María López (1° G)</td>
+                                <td>
+                                    <button class="action-btn edit-btn">Editar</button>
+                                    <button class="action-btn delete-btn">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>R003</td>
+                                <td>Ana Gómez</td>
+                                <td>555-9012</td>
+                                <td>Carlos Gómez (3° G)</td>
+                                <td>
+                                    <button class="action-btn edit-btn">Editar</button>
+                                    <button class="action-btn delete-btn">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Add Responsable Page -->
+        <div id="add-responsable-page" class="container">
+            <div class="sidebar">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+                <a href="#" class="menu-item" onclick="showDashboard()">
+                    <i>🏠</i> Inicio
+                </a>
+                <a href="#" class="menu-item" onclick="showEstudiantes()">
+                    <i>👨‍🎓</i> Estudiantes
+                </a>
+                <a href="#" class="menu-item active" onclick="showResponsables()">
+                    <i>👨‍👩‍👧‍👦</i> Responsables
+                </a>
+                <a href="#" class="menu-item" onclick="showPagos()">
+                    <i>💰</i> Pagos
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📄</i> Facturas
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📊</i> Reportes
+                </a>
+            </div>
+            <div class="content">
+                <div class="header">
+                    <h1>Agregar Responsable</h1>
+                    <div class="user-controls">
+                        <div class="user">
+                            <img src="#" alt="User">
+                            <span></span>
+                        </div>
+                        <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <h2>Registro de Nuevo Responsable</h2>
+                    <form>
+                        <div class="form-row">
+                            <label for="nombre-resp">Nombre completo</label>
+                            <input type="text" id="nombre-resp" name="nombre-resp" placeholder="Ingrese el nombre completo">
+                        </div>
+                        <div class="form-row">
+                            <label for="telefono-resp">Teléfono</label>
+                            <input type="text" id="telefono-resp" name="telefono-resp" placeholder="Ingrese el número de teléfono">
+                        </div>
+                        <div class="form-row">
+                            <label>Seleccione un grado</label>
+                            <select>
+                                <option value="">Seleccione un grado</option>
+                                <option>1er Grado</option>
+                                <option>2do Grado</option>
+                                <option>3er Grado</option>
+                                <option>4to Grado</option>
+                                <option>5to Grado</option>
+                                <option>6to Grado</option>
+                                <option>7to Grado</option>
+                                <option>8to Grado</option>
+                                <option>9no Grado</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>Seleccione un estudiante</label>
+                            <select>
+                                <option value="">Seleccione un estudiante</option>
+                                <option>Juan Pérez</option>
+                                <option>Ana López</option>
+                                <option>Carlos Gómez</option>
+                            </select>
+                        </div>
+                        <p class="form-note">* Asocie este estudiante</p>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showResponsables()">Volver</button>
+                            <button type="button" class="btn btn-primary" onclick="guardarResponsable()">Guardar Responsable</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Pagos Page -->
+        <div id="pagos-page" class="container">
+            <div class="sidebar">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+                <a href="#" class="menu-item" onclick="showDashboard()">
+                    <i>🏠</i> Inicio
+                </a>
+                <a href="#" class="menu-item" onclick="showEstudiantes()">
+                    <i>👨‍🎓</i> Estudiantes
+                </a>
+                <a href="#" class="menu-item" onclick="showResponsables()">
+                    <i>👨‍👩‍👧‍👦</i> Responsables
+                </a>
+                <a href="#" class="menu-item active" onclick="showPagos()">
+                    <i>💰</i> Pagos
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📄</i> Facturas
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📊</i> Reportes
+                </a>
+            </div>
+            <div class="content">
+                <div class="header">
+                    <h1>Gestión de Pagos</h1>
+                    <div class="user-controls">
+                        <div class="user">
+                            <img src="#" alt="User">
+                            <span></span>
+                        </div>
+                        <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                    </div>
+                </div>
+                
+                <div class="filter-container">
+                    <input type="text" placeholder="Filtrar por grado">
+                    <select>
+                        <option>Todos los grados</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="showAddPago()">Registrar Pago</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Lista de Pagos</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pago</th>
+                                <th>Estudiante</th>
+                                <th>Responsable</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                                <th>Concepto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>P001</td>
+                                <td>Juan Pérez</td>
+                                <td>María Pérez</td>
+                                <td>$50.00</td>
+                                <td>01/04/2025</td>
+                                <td>Alimentos</td>
+                                <td>
+                                    <button class="action-btn edit-btn">Editar</button>
+                                    <button class="action-btn green-btn">Generar Factura</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>P002</td>
+                                <td>Carlos Gómez</td>
+                                <td>Ana Gómez</td>
+                                <td>$35.00</td>
+                                <td>07/04/2025</td>
+                                <td>Uniforme</td>
+                                <td>
+                                    <button class="action-btn edit-btn">Editar</button>
+                                    <button class="action-btn green-btn">Generar Factura</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Add Pago Page -->
+        <div id="add-pago-page" class="container">
+            <div class="sidebar">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2RkZCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iODAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjYwIiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTEyMCA2MHMtMjAgMTAtMjAgMzAgMjAgMzAgMjAgMzAgMjAtMTAgMjAtMzAtMjAtMzAtMjAtMzB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Logo" class="sidebar-logo">
+                <a href="#" class="menu-item" onclick="showDashboard()">
+                    <i>🏠</i> Inicio
+                </a>
+                <a href="#" class="menu-item" onclick="showEstudiantes()">
+                    <i>👨‍🎓</i> Estudiantes
+                </a>
+                <a href="#" class="menu-item" onclick="showResponsables()">
+                    <i>👨‍👩‍👧‍👦</i> Responsables
+                </a>
+                <a href="#" class="menu-item active" onclick="showPagos()">
+                    <i>💰</i> Pagos
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📄</i> Facturas
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📊</i> Reportes
+                </a>
+            </div>
+            <div class="content">
+                <div class="header">
+                    <h1>Registrar Pago</h1>
+                    <div class="user-controls">
+                        <div class="user">
+                            <img src="#" alt="User">
+                            <span></span>
+                        </div>
+                        <button class="logout-btn" onclick="showLoginPage()">Cerrar sesión</button>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <h2>Registro de Nuevo Pago</h2>
+                    <form>
+                        <div class="form-row">
+                            <label>Seleccione un grado</label>
+                            <select>
+                                <option value="">Seleccione un grado</option>
+                                <option>1er Grado</option>
+                                <option>2do Grado</option>
+                                <option>3er Grado</option>
+                                <option>4to Grado</option>
+                                <option>5to Grado</option>
+                                <option>6to Grado</option>
+                                <option>7to Grado</option>
+                                <option>8to Grado</option>
+                                <option>9no Grado</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>Estudiante</label>
+                            <select>
+                                <option value="">Seleccione un estudiante</option>
+                                <option>Juan Pérez</option>
+                                <option>Ana López</option>
+                                <option>Carlos Gómez</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="monto">Monto</label>
+                            <input type="number" id="monto" name="monto" placeholder="0.00">
+                        </div>
+                        <div class="form-row">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" name="fecha">
+                        </div>
+                        <div class="form-row">
+                            <label for="concepto">Concepto</label>
+                            <input type="text" id="concepto" name="concepto">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showPagos()">Volver</button>
+                            <button type="button" class="btn btn-primary" onclick="guardarPago()">Guardar Pago</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    
+        <script>
+            // Function to hide all pages
+            function hideAllPages() {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dashboard-page').style.display = 'none';
+                document.getElementById('estudiantes-page').style.display = 'none';
+                document.getElementById('responsables-page').style.display = 'none';
+                document.getElementById('pagos-page').style.display = 'none';
+                document.getElementById('add-estudiante-page').style.display = 'none';
+                document.getElementById('add-responsable-page').style.display = 'none';
+                document.getElementById('add-pago-page').style.display = 'none';
+                document.getElementById('maintenance-page').style.display = 'none';
+            }
+            
+            // Show maintenance page
+            function showMaintenancePage() {
+                hideAllPages();
+                document.getElementById('maintenance-page').style.display = 'flex';
+            }
+            
+            // Show login page
+            function showLoginPage() {
+                hideAllPages();
+                document.getElementById('login-page').style.display = 'flex';
+            }
+            
+            // Show dashboard
+            function showDashboard() {
+                hideAllPages();
+                document.getElementById('dashboard-page').style.display = 'flex';
+            }
+            
+            // Show estudiantes
+            function showEstudiantes() {
+                hideAllPages();
+                document.getElementById('estudiantes-page').style.display = 'flex';
+            }
+            
+            // Show add estudiante
+            function showAddEstudiante() {
+                hideAllPages();
+                document.getElementById('add-estudiante-page').style.display = 'flex';
+            }
+            
+            // Show responsables
+            function showResponsables() {
+                hideAllPages();
+                document.getElementById('responsables-page').style.display = 'flex';
+            }
+            
+            // Show add responsable
+            function showAddResponsable() {
+                hideAllPages();
+                document.getElementById('add-responsable-page').style.display = 'flex';
+            }
+            
+            // Show pagos
+            function showPagos() {
+                hideAllPages();
+                document.getElementById('pagos-page').style.display = 'flex';
+            }
+            
+            // Show add pago
+            function showAddPago() {
+                hideAllPages();
+                document.getElementById('add-pago-page').style.display = 'flex';
+            }
+    
+            // Guardar functions that would simulate saving data
+            function guardarEstudiante() {
+                alert('Estudiante guardado correctamente');
+                showEstudiantes();
+            }
+            
+            function guardarResponsable() {
+                alert('Responsable guardado correctamente');
+                showResponsables();
+            }
+            
+            function guardarPago() {
+                alert('Pago registrado correctamente');
+                showPagos();
+            }
+            
+            // Initialize with login page
+            window.onload = function() {
+                // Cambiar esta línea para mostrar diferentes pantallas durante el desarrollo
+                showLoginPage();
+                // Para mostrar la pantalla de mantenimiento:
+                // showMaintenancePage();
+            };
+        </script>
+    </body>
+    </html>

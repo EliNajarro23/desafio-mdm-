@@ -1,0 +1,61 @@
+Procedimiento almacenado para el ingreso de datos. 
+-- Crearemos el procedimiento almacenado REGISTRO, utilizando el TRY/CATCH combinando el IF/ELSE
+CREATE PROCEDURE Registro 
+	@ID_Responsable VARCHAR(15),
+    @Nombre_Responsable VARCHAR(100),
+    @Numero_de_Telefono VARCHAR(25),
+    @Parentesco VARCHAR(25),
+    @ID_Estudiante VARCHAR(15),
+    @Nombre_Del_Estudiante VARCHAR(100),
+    @Grado VARCHAR(15),
+    @Turno VARCHAR(15),
+    @Familiares_en_otro_Grado VARCHAR(5)
+
+AS
+BEGIN
+	BEGIN TRY
+	-- En este paso vamos a determinar si el responsable existe en los registros
+	IF EXISTS (SELECT * FROM Responsable WHERE ID_Responsable = @ID_Responsable)
+	BEGIN
+		PRINT 'El responsable ya ha sido registrado. No se puede volver a registrar';
+	END
+	ELSE
+	BEGIN
+	-- En este paso, se procedera al registro del responsable. Este paso se puede realizar ya que en el IF anterior, si el reesponsable no ha sido registrado, se puede proceder a ingresar el dato
+	INSERT INTO Responsable (ID_Responsable, Nombre_del_Responsable, Numero_de_Telefono, Parentesco)
+	VALUES (@ID_Responsable, @Nombre_Responsable, @Numero_de_Telefono, @Parentesco);
+	PRINT 'El responsable ha sido registrado exitosamente';		-- Aqui se indica por medio de un mensaje que el responsable ha sido registrado.
+	END
+
+	-- Aqui podemos proceder a realizar otra consulta, en donde se verificara si el estudiante ya existe en los registros o no
+	IF EXISTS (SELECT * FROM Estudiante WHERE ID_Estudiante = @ID_Estudiante)
+	BEGIN
+		PRINT 'El estudiante ya ha sido registrado. No se puede volver a registrar';	-- Aqui se indica por medio de un mensaje que el estudiante ya ha sido registrado anteriormente.
+	END
+	ELSE
+	BEGIN
+	-- Ya que en el IF anterior se hizo la consulta, si esta no detecta el mismo estudiante, procedemos a hacer el ingreso del nuevo estudiante
+	INSERT INTO Estudiante (ID_Estudiante, Nombre_del_Estudiante, Grado, Turno, Familiares_en_otro_Grado, ID_Responsable)
+	VALUES (@ID_Estudiante, @Nombre_Del_Estudiante, @Grado, @Turno, @Familiares_en_otro_Grado, @ID_Responsable);
+		PRINT 'El estudiante ha sido registrado exitosamente';
+	END
+
+	END TRY
+	BEGIN CATCH
+		PRINT 'Error al realizar el registro' + ERROR_MESSAGE();
+	END CATCH
+	END
+	-- Aqui ya podemos dar fin a la creacion del proceso almacenado
+
+	-- En esta parte podemos empezar a ingresar los datos e ir verificando si el estudiante y su encargado ha sido 
+EXEC Registro
+	@ID_Responsable = '093488712',
+    @Nombre_Responsable =  'David García Mendoza',
+    @Numero_de_Telefono = '9078-5621',
+    @Parentesco = 'Padrastro',
+
+    @ID_Estudiante =  '7831120',
+    @Nombre_Del_Estudiante = 'Juan Sánchez Perez',
+    @Grado = 'Tercer grado',
+    @Turno = 'Diurno',
+    @Familiares_en_otro_Grado = 'No';

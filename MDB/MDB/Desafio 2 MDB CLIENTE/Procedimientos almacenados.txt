@@ -1,0 +1,214 @@
+-- Crear procedimiento almacenado Registro
+ALTER PROCEDURE [dbo].[Registro] 
+    @ID_Responsable VARCHAR(15),
+    @Nombre_Responsable VARCHAR(100),
+    @Numero_de_Telefono VARCHAR(25),
+    @Parentesco VARCHAR(25),
+    @ID_Estudiante VARCHAR(15),
+    @Nombre_Del_Estudiante VARCHAR(100),
+    @Grado VARCHAR(15),
+    @Turno VARCHAR(15),
+    @Familiares_en_otro_Grado VARCHAR(5)
+AS
+BEGIN
+    BEGIN TRY
+        IF EXISTS (SELECT * FROM Responsable WHERE ID_Responsable = @ID_Responsable)
+        BEGIN
+            PRINT 'El responsable ya ha sido registrado. No se puede volver a registrar';
+        END
+        ELSE
+        BEGIN
+            INSERT INTO Responsable (ID_Responsable, Nombre_del_Responsable, Numero_de_Telefono, Parentesco)
+            VALUES (@ID_Responsable, @Nombre_Responsable, @Numero_de_Telefono, @Parentesco);
+            PRINT 'El responsable ha sido registrado exitosamente';
+        END
+
+        IF EXISTS (SELECT * FROM Estudiante WHERE ID_Estudiante = @ID_Estudiante)
+        BEGIN
+            PRINT 'El estudiante ya ha sido registrado. No se puede volver a registrar';
+        END
+        ELSE
+        BEGIN
+            INSERT INTO Estudiante (ID_Estudiante, Nombre_del_Estudiante, Grado, Turno, Familiares_en_otro_Grado, ID_Responsable)
+            VALUES (@ID_Estudiante, @Nombre_Del_Estudiante, @Grado, @Turno, @Familiares_en_otro_Grado, @ID_Responsable);
+            PRINT 'El estudiante ha sido registrado exitosamente';
+        END
+    END TRY
+    BEGIN CATCH
+        PRINT 'Error al realizar el registro: ' + ERROR_MESSAGE();
+    END CATCH
+END;
+
+
+-- Registrar pagos
+ALTER PROCEDURE [dbo].[RegistrarPago]
+    @Fecha DATE,
+    @Nombre_Rubro VARCHAR(100),
+    @Cuota_a_Cancelar DECIMAL(12, 2),
+    @Mes_Pagado VARCHAR(10),
+    @Meses_restantes_de_Pago INT,
+    @ID_Estudiante INT
+AS
+BEGIN
+    BEGIN TRY
+        -- Validar que el estudiante existe
+        IF NOT EXISTS (SELECT 1 FROM Estudiante WHERE ID_Estudiante = @ID_Estudiante)
+        BEGIN
+            PRINT 'El estudiante ingresado no fue encontrado';
+            RETURN;
+        END
+
+        -- validación que no se haya registrado el mismo rubro y mes anteriormente para el mismo estudiante
+        IF EXISTS (
+            SELECT 1 FROM Pagos 
+            WHERE ID_Estudiante = @ID_Estudiante 
+              AND Mes_Pagado = @Mes_Pagado 
+              AND Nombre_Rubro = @Nombre_Rubro
+        )
+        BEGIN
+            PRINT 'Ya existe un pago registrado para este estudiante con ese mes y rubro.';
+            RETURN;
+        END
+
+        -- insertar datos
+        INSERT INTO Pagos (
+            Fecha, Nombre_Rubro, Cuota_a_Cancelar, 
+            Mes_Pagado, Meses_restantes_de_Pago, ID_Estudiante
+        )
+        VALUES (
+            @Fecha, @Nombre_Rubro, @Cuota_a_Cancelar,
+            @Mes_Pagado, @Meses_restantes_de_Pago, @ID_Estudiante
+        );
+
+        PRINT 'Pago registrado exitosamente.';
+    END TRY
+    BEGIN CATCH
+        PRINT 'Error al registrar el pago: ' + ERROR_MESSAGE();
+    END CATCH
+END;
+
+
+
+
+--Actualizar responsable
+ALTER PROCEDURE [dbo].[ActualizarResponsable]
+    @ID_Responsable INT,
+    @NuevoNombre VARCHAR(100),
+    @NuevoTelefono VARCHAR(25),
+    @NuevoParentesco VARCHAR(25)
+AS
+BEGIN
+    BEGIN TRY
+        -- se verifica que el responsable existqa por medio de su id
+        IF NOT EXISTS (SELECT 1 FROM Responsable WHERE ID_Responsable = @ID_Responsable)
+        BEGIN
+            PRINT 'No existe un responsable con ese ID.';
+            RETURN;
+        END
+
+        -- validar que los campos no esten vacios, quitando espacios de la derecha y la izquierda, retornando la longitud del texto resultante
+        IF LEN(LTRIM(RTRIM(@NuevoNombre))) = 0 OR LEN(LTRIM(RTRIM(@NuevoTelefono))) = 0 OR LEN(LTRIM(RTRIM(@NuevoParentesco))) = 0
+        BEGIN
+            PRINT 'Ningún campo puede estar vacío.';
+            RETURN;
+        END
+
+        -- actualizar los datos
+        UPDATE Responsable
+        SET 
+            Nombre_del_Responsable = @NuevoNombre,
+            Numero_de_Telefono = @NuevoTelefono,
+            Parentesco = @NuevoParentesco
+        WHERE ID_Responsable = @ID_Responsable;
+
+        PRINT 'Responsable actualizado exitosamente.';
+    END TRY
+    BEGIN CATCH
+        PRINT 'Error al actualizar el responsable: ' + ERROR_MESSAGE();
+    END CATCH
+END;
+
+
+
+
+
+--Verificar si el estudiante está al dia o en deuda
+ALTER PROCEDURE [dbo].[ReporteFinancieroEstudiante]
+    @ID_Estudiante INT
+AS
+BEGIN
+    DECLARE @MesesPendientes INT;
+
+    BEGIN TRY
+        -- aca se verifica que el estudiante exista realmente
+        IF NOT EXISTS (SELECT 1 FROM Estudiante WHERE ID_Estudiante = @ID_Estudiante)
+        BEGIN
+            PRINT 'El estudiante no existe';
+            RETURN;
+        END
+
+        -- se calcula la suma de los meses pendientes
+        SELECT @MesesPendientes = SUM(Meses_restantes_de_Pago)
+        FROM Pagos
+        WHERE ID_Estudiante = @ID_Estudiante;
+
+        -- se clasifica el estado financiero por medio de un CASE
+        SELECT 
+            CASE 
+                WHEN @MesesPendientes IS NULL THEN 'Sin pagos registrados' -- si no hay pagos registrados
+                WHEN @MesesPendientes = 0 THEN 'Al día' -- si el estudiante tiene 0 meses pendientes
+                WHEN @MesesPendientes > 0 THEN 'Con deuda' -- si el estudiante tien más de 0 meses pendientes
+            END AS EstadoFinanciero;
+    END TRY
+    BEGIN CATCH
+        PRINT 'Error al verificar el estado financiero: ' + ERROR_MESSAGE();
+    END CATCH
+END;
+
+
+--inactivar a estudiante
+ALTER PROCEDURE [dbo].[InactivarEstudiante]
+    @ID_Estudiante INT
+AS
+BEGIN
+    BEGIN TRY
+        IF NOT EXISTS (SELECT 1 FROM Estudiante WHERE ID_Estudiante = @ID_Estudiante)
+        BEGIN
+            PRINT 'El ID ingresado no fue encontrado';
+            RETURN;
+        END
+
+        IF EXISTS (
+            SELECT 1 FROM Estudiante 
+            WHERE ID_Estudiante = @ID_Estudiante AND Estado = 'Inactivo'
+        )
+        BEGIN
+            PRINT 'El estudiante ya está inactivo';
+            RETURN;
+        END
+
+        IF EXISTS (
+            SELECT 1 FROM Pagos 
+            WHERE ID_Estudiante = @ID_Estudiante AND Meses_restantes_de_Pago > 0
+        )
+        BEGIN
+            PRINT 'El estudiante tiene pagos pendientes, no puede ser marcado como inactivo';
+            RETURN;
+        END
+
+        UPDATE Estudiante
+        SET Estado = 'Inactivo'
+        WHERE ID_Estudiante = @ID_Estudiante;
+
+        PRINT 'Se ha marcado al estudiante como inactivo';
+    END TRY
+    BEGIN CATCH
+        PRINT 'Error al cambiar estado del estudiante:' + ERROR_MESSAGE();
+    END CATCH
+END;
+
+
+
+
+
+

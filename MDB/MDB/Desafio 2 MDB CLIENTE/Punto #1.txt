@@ -1,0 +1,2 @@
+En esta carpeta van incorporados todos los puntos del diseño de la base de datos que fueron 
+observado en el análisis anterior.
